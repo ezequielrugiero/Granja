@@ -2,17 +2,22 @@ import animales.*
 object ana {
     const favAnimales = [galloBartolito, vacaLola]
     var experiencia = 0
-    var experimentado = experiencia > 4
+    const experimentado = experiencia > 4
 
     method experimentada ()= experimentado
-
+    method animalFavorito(){
+        return favAnimales.anyOne()
+    }
+    method esSuAnimalFavorito(unAnimal){
+        return favAnimales.contains(unAnimal)
+    }
     method sumarA(unAnimal){
-      if(not unAnimal.contains(favAnimales) && not unAnimal.estres() )  
+      if(not favAnimales.contains(unAnimal) && not unAnimal.estres() )  
         favAnimales.add(unAnimal)
     }
 
     method sumarExperienciaCon(unAnimal){
-        if(unAnimal.contains(favAnimales)){
+        if(favAnimales.contains(unAnimal)){
             experiencia = experiencia + 4
         }else {experiencia =+ 2}
     }
@@ -28,16 +33,23 @@ object ana {
 }
 
 object beto{
-    var animalActual = vacaLola
+    var favAnimales = vacaLola
     var actividadeRealizadas = 0
     var experiencia = 0
 
+
+    method animalFavorito(){
+        return favAnimales
+    }
+    method esSuAnimalFavorito(unAnimal){
+        return favAnimales == unAnimal
+    }
     method cambiarDeFavorito(unAnimal){
-        animalActual = unAnimal 
+        favAnimales = unAnimal 
     }
 
     method sumarExperienciaCon(){
-      if(!animalActual.estres()){  
+      if(!favAnimales.estres()){  
         experiencia = experiencia + 3
       } 
     actividadeRealizadas =+ 1

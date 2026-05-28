@@ -1,6 +1,6 @@
 import cuidadores.*
 import animales.*
-object diaDeGraja {
+object graja {
     const animales = [caballoPercheron,galloBartolito,vacaLola]
     const cuidadores = [ana,beto]
   
@@ -8,29 +8,16 @@ object diaDeGraja {
         return cuidadores.anyOne()
     }
 
-    // method realizarLasActividades(){
-    //     var elCuidador = self.elegirUnCuidador()
-    //     var unaLista = animales
-    //     if(unaLista != []){
-    //      elCuidador.realizarActividadCon(unaLista.head())
-    //      unaLista = unaLista.tail()
-    //     }
-    // }
+    method diaDeGranja(){
+        const elCuidador = self.elegirUnCuidador()
+        animales.forEach({a=>elCuidador.realizarActividadCon(a)})
+    }
 
-    method realizarLasActividades2(){
-        var elCuidador = self.elegirUnCuidador()
-        var unaLista = animales
-        if(not unaLista.isEmpty()){
-            elCuidador.realizarActividadCon(unaLista.first())
-            unaLista.remove(unaLista.first())
-        }
+    method cuidarATodos(){ cuidadores.forEach({c=>
+        const animalesFavoritos = animales.filter({a=>c.esSuAnimalFavorito(a)})
+       return animalesFavoritos.forEach({a=>c.realizarActividadCon(a)})})
     }
 
 }
-object cuidarATodos {
-    
-}
 
-object visitantes {
-    
-}
+
